@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pexels Custom Downloader</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📸 Pexels Custom Downloader</h1>
+    </header>
+
+    <!-- API Key Section -->
+    <section class="api-key-section">
+      <label for="apiKey">🔑 Pexels API Key:</label>
+      <input 
+        type="text" 
+        id="apiKey" 
+        placeholder="Enter your Pexels API Key"
+      >
+      <button id="saveApiKey" class="btn-secondary">Save</button>
+    </section>
+
+    <!-- Input Mode Toggle -->
+    <section class="input-mode-section">
+      <label>📋 Input Mode:</label>
+      <select id="inputMode">
+        <option value="bulk">Bulk Paste (Tab-separated)</option>
+        <option value="manual">Manual Entry</option>
+      </select>
+    </section>
+
+    <!-- Bulk Paste Mode -->
+    <section id="bulkPasteMode" class="input-section">
+      <label>Paste from Excel/Sheets (Tab-separated):</label>
+      <div class="input-help">
+        Format: <code>Keyword[TAB]Preferred_IDs[TAB]Ignore_IDs</code>
+      </div>
+      <textarea 
+        id="bulkInput" 
+        rows="8" 
+        placeholder="Grand Canyon&#9;2882603, 774123, 371572&#9;33041, 1882017, 906092&#10;Dunedin&#9;27843765, 1260512&#9;*&#10;Yellowstone National Park&#9;464398, 843556&#9;34005859, 397854"
+      ></textarea>
+      <button id="parseBtn" class="btn-primary">Parse & Validate</button>
+    </section>
+
+    <!-- Manual Entry Mode -->
+    <section id="manualMode" class="input-section" style="display: none;">
+      <div id="manualEntries">
+        <div class="manual-entry">
+          <div class="form-group">
+            <label>Search Keyword:</label>
+            <input type="text" class="keyword-input" placeholder="e.g., Grand Canyon">
+          </div>
+          <div class="form-group">
+            <label>Preferred IDs (comma-separated):</label>
+            <input type="text" class="preferred-input" placeholder="e.g., 2882603, 774123">
+          </div>
+          <div class="form-group">
+            <label>Ignore IDs (comma-separated, use * to ignore all except preferred):</label>
+            <input type="text" class="ignore-input" placeholder="e.g., 33041, 1882017 or *">
+          </div>
+          <button class="btn-remove">Remove</button>
+        </div>
+      </div>
+      <button id="addEntryBtn" class="btn-secondary">+ Add Keyword</button>
+      <button id="manualParseBtn" class="btn-primary">Validate</button>
+    </section>
+
+    <!-- Parsed Results Preview -->
+    <section id="previewSection" style="display: none;">
+      <h3>✅ Parsed Results</h3>
+      <div id="parsedCount"></div>
+      <div class="table-container">
+        <table id="previewTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Keyword</th>
+              <th>Preferred IDs</th>
+              <th>Ignore IDs</th>
+            </tr>
+          </thead>
+          <tbody id="previewTableBody"></tbody>
+        </table>
+      </div>
+      <button id="searchBtn" class="btn-primary">🔍 Search Images</button>
+    </section>
+
+    <!-- Loading State -->
+    <section id="loadingSection" style="display: none;">
+      <div class="loader"></div>
+      <div id="loadingText">Searching images...</div>
+      <div id="progressInfo"></div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="resultsSection" style="display: none;">
+      <h3>📊 Search Results</h3>
+      <div id="resultsContainer"></div>
+      <button id="downloadAllBtn" class="btn-success">⬇️ Download All Images</button>
+    </section>
+
+    <!-- Download Progress -->
+    <section id="downloadProgressSection" style="display: none;">
+      <h3>⬇️ Download Progress</h3>
+      <div class="progress-bar">
+        <div id="progressBarFill"></div>
+      </div>
+      <div id="downloadStatus"></div>
+    </section>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
+
